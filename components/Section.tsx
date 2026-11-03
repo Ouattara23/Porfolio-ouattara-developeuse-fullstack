@@ -27,7 +27,7 @@ export default function Section({
     <section
       id={id}
       aria-labelledby={headingId}
-      className={`py-16 sm:py-24 ${
+      className={`py-14 sm:py-20 lg:py-24 ${
         tone === "muted" ? "border-y border-border bg-surface-muted/60" : ""
       }`}
     >

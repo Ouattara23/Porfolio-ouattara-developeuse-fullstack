@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 import Image from "next/image";
-import { LuArrowRight, LuDownload } from "react-icons/lu";
+import { LuArrowDownRight, LuArrowUpRight, LuDownload } from "react-icons/lu";
 import ButtonLink from "@/components/ButtonLink";
 import Container from "@/components/Container";
 import PlaceholderTag from "@/components/PlaceholderTag";
@@ -10,119 +10,66 @@ import { profile } from "@/data/profile";
 import { isFilled } from "@/lib/placeholder";
 
 function hasProfilePhoto(): boolean {
-    return existsSync(path.join(process.cwd(), "public", profile.photo));
-}
-
-function getInitials(name: string): string {
-    return name
-        .split(" ")
-        .map((part) => part.charAt(0))
-        .join("")
-        .toUpperCase();
-}
-
-function ProfilePhoto() {
-    return (
-        <div className="animate-hero relative mx-auto w-full max-w-xs sm:max-w-sm" style={{ animationDelay: "200ms" }}>
-            <div
-                aria-hidden="true"
-                className="absolute inset-0 translate-x-3 translate-y-3 rounded-2xl border border-accent/60"
-            />
-            <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-border bg-surface-muted shadow-soft">
-                {hasProfilePhoto() ? (
-                    <Image
-                        src={profile.photo}
-                        alt={`Portrait de ${profile.name}`}
-                        fill
-                        priority
-                        sizes="(min-width: 1024px) 384px, 80vw"
-                        className="object-cover"
-                        style={{ objectPosition: profile.photoPosition }}
-                    />
-                ) : (
-                    <div
-                        role="img"
-                        aria-label={`Emplacement de la photo de ${profile.name}`}
-                        className="flex h-full flex-col items-center justify-center gap-3 p-6 text-center"
-                    >
-                        <span className="text-7xl font-semibold tracking-tight text-primary">
-                            {getInitials(profile.name)}
-                        </span>
-                        <PlaceholderTag />
-                        <span className="text-xs text-muted">{profile.photo}</span>
-                    </div>
-                )}
-            </div>
-        </div>
-    );
+  return existsSync(path.join(process.cwd(), "public", profile.photo));
 }
 
 export default function Hero() {
-    const cvAvailable = isFilled(profile.cvUrl);
+  const cvAvailable = isFilled(profile.cvUrl);
 
-    return (
-        <section id={SECTION_IDS.home} className="relative overflow-x-clip py-14 sm:py-20 lg:py-24" >
-            <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 size-96 rounded-full bg-accent/10 blur-3xl" />
+  return (
+    <section id={SECTION_IDS.home} className="hero-section">
+      <Container className="hero-layout">
+        <div className="text-4xl">
+          <p className="hero-kicker animate-hero" style={{ animationDelay: "0ms" }}><span className="status-dot" />{profile.availabilityBadge}</p>
+          <p className="hero-role animate-hero" style={{ animationDelay: "90ms" }}>{profile.role}<span aria-hidden="true"> / </span>{profile.speciality}</p>
+          <h1 className="animate-hero" style={{ animationDelay: "170ms" }}>{profile.heroTitle}</h1>
+          <p className="hero-description animate-hero" style={{ animationDelay: "260ms" }}>{profile.heroDescription}</p>
 
-            <Container className="relative grid items-center gap-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
-                <div>
-                    <p className="animate-hero inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3.5 py-1.5 text-sm text-muted shadow-soft" style={{ animationDelay: "0ms" }}>
-                        <span aria-hidden="true" className="size-2 rounded-full bg-emerald-500" />
-                        {profile.availabilityBadge}
-                    </p>
+          <div className="hero-actions animate-hero" style={{ animationDelay: "350ms" }}>
+            <ButtonLink href={`#${SECTION_IDS.projects}`}>
+              Découvrir mes projets <LuArrowUpRight aria-hidden="true" className="size-4" />
+            </ButtonLink>
+            <a className="text-link" href={`#${SECTION_IDS.contact}`}>
+              Parlons de votre projet <LuArrowDownRight aria-hidden="true" className="size-4" />
+            </a>
+          </div>
 
-                    <p className="animate-hero mt-6 text-sm font-medium text-muted sm:text-base" style={{ animationDelay: "80ms" }}>
-                        <span className="rounded-md bg-accent/15 px-2 py-0.5 font-semibold text-primary">
-                            {profile.role}
-                        </span>
-                        <span aria-hidden="true" className="mx-2 text-border">
-                            |
-                        </span>
-                        {profile.speciality}
-                    </p>
+          <div className="hero-footnote animate-hero" style={{ animationDelay: "430ms" }}>
+            <span>Web · Outils métiers · Produit</span>
+            <span aria-hidden="true" className="hero-footnote-line" />
+            {cvAvailable ? (
+              <a href={profile.cvUrl} download className="cv-link"><LuDownload aria-hidden="true" className="size-4" /> CV</a>
+            ) : <span className="inline-flex items-center gap-2">CV <PlaceholderTag /></span>}
+          </div>
+        </div>
 
-                    <h1 className="animate-hero mt-4 text-balance text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl" style={{ animationDelay: "160ms" }}>
-                        {profile.heroTitle}
-                    </h1>
-
-                    <p className="animate-hero mt-6 max-w-xl text-pretty text-base leading-relaxed text-muted sm:text-lg" style={{ animationDelay: "240ms" }}>
-                        {profile.heroDescription}
-                    </p>
-
-                    <div className="animate-hero mt-8 flex flex-wrap items-center gap-3" style={{ animationDelay: "320ms" }}>
-                        <ButtonLink href={`#${SECTION_IDS.projects}`}>
-                            Voir mes projets
-                            <LuArrowRight aria-hidden="true" className="size-4" />
-                        </ButtonLink>
-                        <ButtonLink href={`#${SECTION_IDS.contact}`} variant="secondary">
-                            Me contacter
-                        </ButtonLink>
-                    </div>
-
-                    <div className="animate-hero mt-5" style={{ animationDelay: "400ms" }}>
-                        {cvAvailable ? (
-                            <ButtonLink
-                                href={profile.cvUrl}
-                                variant="ghost"
-                                size="sm"
-                                download
-                                className="-ml-4"
-                            >
-                                <LuDownload aria-hidden="true" className="size-4" />
-                                Télécharger mon CV
-                            </ButtonLink>
-                        ) : (
-                            <p className="flex flex-wrap items-center gap-2 text-sm text-muted">
-                                <LuDownload aria-hidden="true" className="size-4" />
-                                Télécharger mon CV
-                                <PlaceholderTag />
-                            </p>
-                        )}
-                    </div>
-                </div>
-
-                <ProfilePhoto />
-            </Container>
-        </section>
-    );
+        <div className="hero-visual animate-hero" style={{ animationDelay: "220ms" }}>
+          <div className="hero-orbit hero-orbit-one" aria-hidden="true" />
+          <div className="hero-orbit hero-orbit-two" aria-hidden="true" />
+          <div className="hero-sticker hero-sticker-top" aria-hidden="true"><span>01</span> DESIGN <i>→</i> CODE</div>
+          <div className="hero-photo-frame">
+            {hasProfilePhoto() ? (
+              <Image
+                src={profile.photo}
+                alt={`Portrait de ${profile.name}`}
+                fill
+                priority
+                sizes="(min-width: 1024px) 440px, 80vw"
+                className="object-cover"
+                style={{ objectPosition: profile.photoPosition }}
+              />
+            ) : (
+              <div className="hero-photo-fallback" role="img" aria-label={`Portrait de ${profile.name}`}>
+                {profile.name.split(" ").map((part) => part[0]).join("")}
+              </div>
+            )}
+          </div>
+          <div className="hero-sticker hero-sticker-side" aria-hidden="true"><span className="hero-sticker-dot" /> WEB <b>·</b> ERP / CRM</div>
+          <div className="hero-photo-caption"><span>01</span> Curiosité, méthode &amp; impact</div>
+          <div className="hero-vertical-label" aria-hidden="true">DÉVELOPPEMENT · DIGITAL · PRODUIT</div>
+        </div>
+      </Container>
+      <div className="hero-bottom-rule" aria-hidden="true" />
+    </section>
+  );
 }

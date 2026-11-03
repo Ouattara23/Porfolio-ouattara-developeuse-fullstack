@@ -4,13 +4,13 @@ import { useState, type ChangeEvent, type FormEvent } from "react";
 import { LuCircleAlert, LuCircleCheck, LuSend } from "react-icons/lu";
 import { buttonClassName } from "@/components/ButtonLink";
 import {
-  CONTACT_SENDING_ENABLED,
   validateContact,
   type ContactErrors,
   type ContactFields,
 } from "@/lib/contact";
+import { socials } from "@/data/socials";
 
-type FormStatus = "idle" | "invalid" | "sent" | "not-configured";
+type FormStatus = "idle" | "invalid" | "opening" | "no-email";
 
 const EMPTY_VALUES: ContactFields = {
   name: "",
@@ -60,14 +60,15 @@ export default function ContactForm() {
       return;
     }
 
-    // À brancher : appeler ici le service d'envoi d'e-mails, puis passer
-    // CONTACT_SENDING_ENABLED à `true` dans lib/contact.ts.
-    if (CONTACT_SENDING_ENABLED) {
-      setValues(EMPTY_VALUES);
-      setStatus("sent");
+    const recipient = socials.find((social) => social.id === "email")?.value;
+    if (!recipient || recipient.includes("RENSEIGNER")) {
+      setStatus("no-email");
       return;
     }
-    setStatus("not-configured");
+
+    const body = `Nom : ${values.name.trim()}\nE-mail : ${values.email.trim()}\n\n${values.message.trim()}`;
+    window.location.href = `mailto:${recipient}?subject=${encodeURIComponent(values.subject.trim())}&body=${encodeURIComponent(body)}`;
+    setStatus("opening");
   };
 
   const renderField = (
@@ -140,18 +141,16 @@ export default function ContactForm() {
             Merci de corriger les champs signalés avant d&apos;envoyer.
           </p>
         ) : null}
-        {status === "not-configured" ? (
+        {status === "no-email" ? (
           <p className="flex items-start gap-2 text-muted">
             <LuCircleCheck aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-accent-text" />
-            Votre message est valide, mais l&apos;envoi par ce formulaire n&apos;est pas encore
-            activé : aucun message n&apos;a été transmis. En attendant, vous pouvez me contacter
-            directement avec les coordonnées indiquées sur cette page.
+            L&apos;adresse e-mail n&apos;est pas configurée. Utilisez les coordonnées affichées sur cette page.
           </p>
         ) : null}
-        {status === "sent" ? (
+        {status === "opening" ? (
           <p className="flex items-start gap-2 text-foreground">
             <LuCircleCheck aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-accent-text" />
-            Merci, votre message a bien été envoyé.
+            Votre application e-mail s&apos;ouvre avec le message prêt à être envoyé.
           </p>
         ) : null}
       </div>

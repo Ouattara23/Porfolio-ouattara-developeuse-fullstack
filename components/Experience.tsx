@@ -10,7 +10,7 @@ export default function Experience() {
         <Section id={SECTION_IDS.experience} eyebrow="Parcours" title="Formation et parcours" tone="muted" >
             <ol className="relative max-w-3xl space-y-10 border-l border-border pl-8">
                 {timeline.map((item) => (
-                    <li key={item.id} className="relative">
+                    <li key={item.id} className="relative reveal-item">
                         <span
                             aria-hidden="true"
                             className="absolute -left-[2.4rem] top-1.5 size-3 rounded-full border-2 border-accent bg-background"

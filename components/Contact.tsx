@@ -20,7 +20,7 @@ export default function Contact() {
             const href = getSocialHref(social);
             const newTab = opensInNewTab(social);
             return (
-              <li key={social.id} className="flex items-center gap-4">
+              <li key={social.id} className="reveal-item flex items-center gap-4">
                 <span
                   aria-hidden="true"
                   className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-accent/15 text-primary"
@@ -47,7 +47,7 @@ export default function Contact() {
           })}
         </ul>
 
-        <div className="rounded-xl border border-border bg-surface p-6 shadow-soft sm:p-8">
+        <div className="reveal-item rounded-xl border border-border bg-surface p-6 shadow-soft sm:p-8">
           <ContactForm />
         </div>
       </div>
