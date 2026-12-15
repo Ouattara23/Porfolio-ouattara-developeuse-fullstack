@@ -16,7 +16,7 @@ export default function Technologies() {
         {technologies.map((technology) => (
           <li key={technology.id}>
             <Card className="flex h-full flex-col items-center gap-3 p-5 text-center">
-              <TechIcon id={technology.id} className="size-8 text-primary" />
+              <TechIcon id={technology.id} className="size-8 text-accent-text" />
               <span className="text-sm font-medium">{technology.name}</span>
             </Card>
           </li>

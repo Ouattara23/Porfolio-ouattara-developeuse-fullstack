@@ -24,7 +24,7 @@ export default function Skills() {
           >
             <span
               aria-hidden="true"
-              className="flex size-14 shrink-0 items-center justify-center rounded-xl bg-accent/15 text-primary"
+              className="flex size-14 shrink-0 items-center justify-center rounded-xl bg-accent/15 text-accent-text"
             >
               <TechIcon id="dolibarr" className="size-7" />
             </span>

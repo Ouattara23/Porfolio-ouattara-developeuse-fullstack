@@ -23,7 +23,7 @@ export default function Contact() {
               <li key={social.id} className="reveal-item flex items-center gap-4">
                 <span
                   aria-hidden="true"
-                  className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-accent/15 text-primary"
+                  className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-accent/15 text-accent-text"
                 >
                   <SocialIcon id={social.id} className="size-5" />
                 </span>

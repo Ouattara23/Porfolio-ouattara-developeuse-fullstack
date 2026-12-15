@@ -28,7 +28,7 @@ export default function Experience() {
                             {item.title}
                         </h3>
                         {item.organization ? (
-                            <p className="mt-0.5 text-sm font-medium text-primary sm:text-base">
+                            <p className="mt-0.5 text-sm font-medium text-accent-text sm:text-base">
                                 {item.organization}
                             </p>
                         ) : null}

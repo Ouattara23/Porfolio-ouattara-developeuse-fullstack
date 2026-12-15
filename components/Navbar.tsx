@@ -70,7 +70,7 @@ export default function Navbar() {
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    className="rounded-lg px-3 py-2 text-sm text-muted transition-colors duration-200 hover:text-foreground"
+                    className="rounded-lg px-3 py-2 text-sm text-accent-text transition-colors duration-200 hover:text-foreground"
                   >
                     {link.label}
                   </a>
@@ -121,7 +121,7 @@ export default function Navbar() {
                     <a
                       href={link.href}
                       onClick={closeMenu}
-                      className="block rounded-lg px-3 py-3 text-base text-foreground transition-colors duration-200 hover:bg-surface-muted"
+                      className="block rounded-lg px-3 py-3 text-base text-accent-text transition-colors duration-200 hover:bg-surface-muted"
                     >
                       {link.label}
                     </a>

@@ -37,7 +37,7 @@ export default function Footer() {
                     href={href}
                     target={opensInNewTab(social) ? "_blank" : undefined}
                     rel={opensInNewTab(social) ? "noopener noreferrer" : undefined}
-                    className="inline-flex items-center gap-2 text-foreground underline-offset-4 hover:underline"
+                    className="inline-flex items-center gap-2 text-accent-text underline-offset-4 hover:underline"
                   >
                     {content}
                   </a>

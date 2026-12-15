@@ -36,7 +36,7 @@ export default function Services() {
               <Card className="h-full">
                 <span
                   aria-hidden="true"
-                  className="flex size-11 items-center justify-center rounded-lg bg-accent/15 text-primary"
+                  className="flex size-11 items-center justify-center rounded-lg bg-accent/15 text-accent-text"
                 >
                   <Icon className="size-5" />
                 </span>

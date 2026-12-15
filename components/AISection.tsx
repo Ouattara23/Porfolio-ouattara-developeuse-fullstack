@@ -38,7 +38,7 @@ export default function AISection() {
               <Card className="flex h-full items-center gap-3 p-5 lg:flex-col lg:items-start lg:gap-4">
                 <span
                   aria-hidden="true"
-                  className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-accent/15 text-primary"
+                  className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-accent/15 text-accent-text"
                 >
                   <Icon className="size-5" />
                 </span>

@@ -6,10 +6,9 @@ export const alt =
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const INDIGO = "#2b2f77";
-const GOLD = "#b8934a";
-const GOLD_TEXT = "#846420";
-const MUTED = "#5d6070";
+const DEEP_BLUE = "#0757A6";
+const YELLOW = "#FFD43B";
+const MUTED = "#64748B";
 
 /** Image de partage (Open Graph) générée au build : aucun fichier binaire à maintenir. */
 export default function OpengraphImage() {
@@ -23,8 +22,8 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 80,
-          background: "#fbf9f4",
-          color: "#1c1c28",
+          background: "#FFFFFF",
+          color: "#111827",
         }}
       >
         <div
@@ -32,11 +31,11 @@ export default function OpengraphImage() {
             display: "flex",
             fontSize: 40,
             fontWeight: 700,
-            color: INDIGO,
+            color: DEEP_BLUE,
           }}
         >
           {profile.brand.replace(/\.$/, "")}
-          <span style={{ color: GOLD }}>.</span>
+          <span style={{ color: YELLOW }}>.</span>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column" }}>
@@ -46,7 +45,7 @@ export default function OpengraphImage() {
               fontSize: 108,
               fontWeight: 700,
               lineHeight: 1.05,
-              color: INDIGO,
+              color: "#111827",
             }}
           >
             {profile.name}
@@ -67,7 +66,7 @@ export default function OpengraphImage() {
               width: 140,
               height: 6,
               marginTop: 40,
-              background: GOLD,
+              background: YELLOW,
             }}
           />
         </div>
@@ -78,7 +77,7 @@ export default function OpengraphImage() {
             fontSize: 28,
             letterSpacing: 6,
             textTransform: "uppercase",
-            color: GOLD_TEXT,
+            color: DEEP_BLUE,
           }}
         >
           Portfolio
